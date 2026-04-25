@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Léa · Coiffure Haut de Gamme · Paris 8ème</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noir: #0A0A0A;
+    --noir2: #111111;
+    --noir3: #1A1A1A;
+    --or: #C9A96E;
+    --or-clair: #E8C98A;
+    --or-fonce: #A07840;
+    --blanc: #F7F3EE;
+    --blanc2: #EDE8E0;
+    --gris: #888880;
+    --gris2: #555550;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--noir);
+    color: var(--blanc);
+    font-family: 'DM Sans', sans-serif;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* CURSEUR PERSONNALISÉ */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--or);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+  .cursor-follower {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--or);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    opacity: 0.6;
+  }
+  .cursor.hover { transform: scale(3); }
+  .cursor-follower.hover { transform: scale(1.5); opacity: 0.3; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 28px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(20px);
+    padding: 18px 60px;
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--or);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(247,243,238,0.7);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    font-weight: 300;
+  }
+  .nav-links a:hover { color: var(--or); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--or);
+    color: var(--or) !important;
+    padding: 10px 24px;
+    font-size: 11px !important;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s !important;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-cta:hover {
+    background: var(--or) !important;
+    color: var(--noir) !important;
+  }
+
+  /* ===== HERO ===== */
+  #hero {
+    height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+
+  #canvas3d {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(10,10,10,0.85) 0%,
+      rgba(10,10,10,0.5) 50%,
+      rgba(10,10,10,0.75) 100%
+    );
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 60px;
+    max-width: 800px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid rgba(201,169,110,0.4);
+    padding: 8px 20px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    background: var(--or);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  .hero-badge span {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--or);
+    font-weight: 300;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--or);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(247,243,238,0.7);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 20px; align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+
+  .btn-primary {
+    background: var(--or);
+    color: var(--noir);
+    padding: 16px 36px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: inline-block;
+    cursor: none;
+  }
+  .btn-primary:hover {
+    background: var(--or-clair);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    color: var(--blanc);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 300;
+    transition: color 0.3s;
+    cursor: none;
+  }
+  .btn-secondary::after {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: currentColor;
+    transition: width 0.3s;
+  }
+  .btn-secondary:hover { color: var(--or); }
+  .btn-secondary:hover::after { width: 60px; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px; left: 60px;
+    z-index: 2;
+    display: flex; align-items: center; gap: 16px;
+    opacity: 0;
+    animation: fadeIn 1s 1.3s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--or));
+    animation: scrollLine 2s 1.5s infinite;
+  }
+  .scroll-text {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gris);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 40px; right: 60px;
+    z-index: 2;
+    display: flex; gap: 50px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.1s forwards;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--or);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ===== ABOUT ===== */
+  #about {
+    padding: 140px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    background: var(--noir);
+  }
+
+  .about-image-wrap {
+    position: relative;
+  }
+  .about-image-frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+  }
+  .about-image-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+    filter: grayscale(20%);
+  }
+  .about-image-wrap:hover img { transform: scale(1.05); }
+  .about-image-deco {
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 80%; height: 80%;
+    border: 1px solid rgba(201,169,110,0.3);
+    z-index: -1;
+  }
+  .about-image-badge {
+    position: absolute;
+    bottom: -20px; left: -20px;
+    background: var(--or);
+    color: var(--noir);
+    padding: 20px 28px;
+  }
+  .about-image-badge strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .about-image-badge span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .about-text .section-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--or);
+    font-weight: 300;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 30px;
+    color: var(--blanc);
+  }
+  .about-text p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(247,243,238,0.65);
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+  .about-divider {
+    width: 60px; height: 1px;
+    background: var(--or);
+    margin: 36px 0;
+  }
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .feature-item {
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .feature-dot {
+    width: 6px; height: 6px;
+    background: var(--or);
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .feature-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(247,243,238,0.7);
+    line-height: 1.6;
+  }
+
+  /* ===== SERVICES ===== */
+  #services {
+    padding: 140px 60px;
+    background: var(--noir2);
+    position: relative;
+    overflow: hidden;
+  }
+  #services::before {
+    content: 'SERVICES';
+    position: absolute;
+    top: 60px; right: -20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 160px;
+    font-weight: 700;
+    color: rgba(201,169,110,0.04);
+    letter-spacing: 20px;
+    pointer-events: none;
+  }
+
+  .section-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 80px;
+  }
+  .section-header-left .section-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--or);
+    font-weight: 300;
+    display: block;
+    margin-bottom: 16px;
+  }
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    color: var(--blanc);
+    line-height: 1.1;
+  }
+  .section-header-right {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--gris);
+    max-width: 320px;
+    line-height: 1.7;
+    text-align: right;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--noir3);
+    padding: 50px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: none;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--or);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: #141414; }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: rgba(201,169,110,0.1);
+    line-height: 1;
+    margin-bottom: 30px;
+    transition: color 0.4s;
+  }
+  .service-card:hover .service-num { color: rgba(201,169,110,0.25); }
+
+  .service-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--blanc);
+    margin-bottom: 16px;
+  }
+  .service-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--gris);
+    line-height: 1.8;
+    margin-bottom: 30px;
+  }
+  .service-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--or);
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .service-price span {
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--gris);
+    font-weight: 300;
+  }
+  .service-arrow {
+    position: absolute;
+    bottom: 40px; right: 40px;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--or);
+    font-size: 18px;
+    transition: all 0.3s;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .service-card:hover .service-arrow {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== GALLERY ===== */
+  #gallery {
+    padding: 140px 60px;
+    background: var(--noir);
+  }
+
+  .gallery-header { text-align: center; margin-bottom: 70px; }
+  .gallery-header .section-tag {
+    font-size: 11px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--or);
+    font-weight: 300; display: block; margin-bottom: 16px;
+  }
+  .gallery-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 300; color: var(--blanc);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .g1 { grid-column: 1/6; grid-row: 1/3; aspect-ratio: 3/4; }
+  .g2 { grid-column: 6/9; aspect-ratio: 4/3; }
+  .g3 { grid-column: 9/13; aspect-ratio: 4/3; }
+  .g4 { grid-column: 6/10; aspect-ratio: 4/3; }
+  .g5 { grid-column: 10/13; aspect-ratio: 4/3; }
+
+  .gallery-item {
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease, filter 0.5s ease;
+    filter: grayscale(30%);
+  }
+  .gallery-item:hover img {
+    transform: scale(1.08);
+    filter: grayscale(0%);
+  }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,10,10,0.5);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--blanc);
+    letter-spacing: 2px; font-weight: 300;
+  }
+
+  .gallery-cta {
+    text-align: center;
+    margin-top: 60px;
+  }
+  .btn-outline {
+    display: inline-block;
+    border: 1px solid rgba(201,169,110,0.5);
+    color: var(--or);
+    padding: 14px 40px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 300;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .btn-outline:hover {
+    background: var(--or);
+    color: var(--noir);
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  #testimonials {
+    padding: 140px 60px;
+    background: var(--noir2);
+    overflow: hidden;
+  }
+
+  .testimonials-header { text-align: center; margin-bottom: 80px; }
+  .testimonials-header .section-tag {
+    font-size: 11px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--or);
+    font-weight: 300; display: block; margin-bottom: 16px;
+  }
+  .testimonials-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 300; color: var(--blanc);
+  }
+
+  .testimonials-track {
+    display: flex; gap: 24px;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+  .testimonials-track:hover { animation-play-state: paused; }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .testi-card {
+    background: var(--noir3);
+    border: 1px solid rgba(201,169,110,0.1);
+    padding: 40px;
+    width: 380px;
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(201,169,110,0.4); }
+
+  .testi-stars {
+    display: flex; gap: 4px; margin-bottom: 20px;
+    color: var(--or); font-size: 14px;
+  }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 300;
+    font-style: italic;
+    color: rgba(247,243,238,0.85);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .testi-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--or-fonce), var(--or));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; color: var(--noir);
+    font-weight: 600;
+  }
+  .testi-name {
+    font-size: 13px; font-weight: 500;
+    color: var(--blanc); display: block;
+  }
+  .testi-role {
+    font-size: 11px; font-weight: 300;
+    color: var(--gris); display: block;
+    margin-top: 2px;
+  }
+
+  /* ===== PROCESS ===== */
+  #process {
+    padding: 140px 60px;
+    background: var(--noir);
+  }
+
+  .process-header { margin-bottom: 80px; }
+  .process-header .section-tag {
+    font-size: 11px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--or);
+    font-weight: 300; display: block; margin-bottom: 16px;
+  }
+  .process-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 300; color: var(--blanc);
+    max-width: 500px;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--or-fonce), transparent);
+  }
+
+  .process-step {
+    padding: 0 40px;
+    text-align: center;
+    position: relative;
+  }
+  .step-circle {
+    width: 56px; height: 56px;
+    border: 1px solid rgba(201,169,110,0.5);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--or);
+    background: var(--noir);
+    position: relative; z-index: 1;
+    transition: all 0.3s;
+  }
+  .process-step:hover .step-circle {
+    background: var(--or);
+    color: var(--noir);
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400;
+    color: var(--blanc); margin-bottom: 12px;
+  }
+  .step-desc {
+    font-size: 12px; font-weight: 300;
+    color: var(--gris); line-height: 1.8;
+  }
+
+  /* ===== BOOKING CTA ===== */
+  #booking {
+    padding: 120px 60px;
+    background: var(--noir2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .booking-text .section-tag {
+    font-size: 11px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--or);
+    font-weight: 300; display: block; margin-bottom: 20px;
+  }
+  .booking-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 66px);
+    font-weight: 300; color: var(--blanc);
+    line-height: 1.1; margin-bottom: 24px;
+  }
+  .booking-text h2 em { font-style: italic; color: var(--or); }
+  .booking-text p {
+    font-size: 14px; font-weight: 300;
+    color: var(--gris); line-height: 1.8;
+    margin-bottom: 40px;
+  }
+  .booking-guarantee {
+    display: flex; gap: 30px; margin-top: 30px;
+  }
+  .guarantee-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 300; color: var(--gris);
+  }
+  .guarantee-dot {
+    width: 5px; height: 5px;
+    background: var(--or); border-radius: 50%;
+  }
+
+  .booking-form {
+    background: var(--noir3);
+    border: 1px solid rgba(201,169,110,0.15);
+    padding: 50px;
+  }
+  .booking-form h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400;
+    color: var(--blanc); margin-bottom: 10px;
+  }
+  .booking-form p {
+    font-size: 12px; font-weight: 300;
+    color: var(--gris); margin-bottom: 36px;
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gris); font-weight: 300;
+    margin-bottom: 10px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--noir);
+    border: 1px solid rgba(201,169,110,0.2);
+    padding: 14px 16px;
+    color: var(--blanc);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    cursor: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--or);
+  }
+  .form-group select option { background: var(--noir); }
+  .form-group textarea { height: 100px; resize: none; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .btn-form {
+    width: 100%;
+    background: var(--or);
+    color: var(--noir);
+    border: none;
+    padding: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 500;
+    cursor: none;
+    transition: all 0.3s;
+    margin-top: 10px;
+  }
+  .btn-form:hover {
+    background: var(--or-clair);
+    transform: translateY(-2px);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #050505;
+    padding: 80px 60px 40px;
+    border-top: 1px solid rgba(201,169,110,0.1);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 600;
+    letter-spacing: 4px; color: var(--or);
+    display: block; margin-bottom: 20px;
+    text-decoration: none;
+  }
+  .footer-brand p {
+    font-size: 13px; font-weight: 300;
+    color: var(--gris); line-height: 1.8;
+    max-width: 260px;
+  }
+  .footer-social {
+    display: flex; gap: 12px; margin-top: 24px;
+  }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,169,110,0.25);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gris); font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .social-link:hover {
+    border-color: var(--or);
+    color: var(--or);
+  }
+  .footer-col h4 {
+    font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--or);
+    font-weight: 400; margin-bottom: 24px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    margin-bottom: 12px;
+  }
+  .footer-col ul li a {
+    color: var(--gris); text-decoration: none;
+    font-size: 13px; font-weight: 300;
+    transition: color 0.3s; cursor: none;
+  }
+  .footer-col ul li a:hover { color: var(--blanc); }
+  .footer-col ul li span {
+    color: var(--gris);
+    font-size: 13px; font-weight: 300;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 30px;
+    display: flex; align-items: center;
+    justify-content: space-between;
+  }
+  .footer-copy {
+    font-size: 11px; font-weight: 300;
+    color: rgba(136,136,128,0.6);
+    letter-spacing: 1px;
+  }
+  .footer-credit {
+    font-size: 11px; font-weight: 300;
+    color: rgba(136,136,128,0.4);
+  }
+  .footer-credit span { color: var(--or); }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(60px);
+    transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+  .delay-5 { transition-delay: 0.5s; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ===== NOTIFICATION ===== */
+  .notification {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    background: var(--noir3);
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 20px 28px;
+    z-index: 1000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    max-width: 320px;
+  }
+  .notification.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .notif-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; color: var(--or);
+    margin-bottom: 6px;
+  }
+  .notif-text {
+    font-size: 12px; font-weight: 300;
+    color: var(--gris);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    #about, #booking {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .process-steps::before { display: none; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    nav { padding: 24px 30px; }
+    .hero-content { padding: 0 30px; }
+    #about, #services, #gallery, #testimonials, #process, #booking, footer {
+      padding-left: 30px; padding-right: 30px;
+    }
+    .hero-stats { right: 30px; }
+    .hero-scroll { left: 30px; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-title { font-size: 42px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .g1, .g2, .g3, .g4, .g5 { grid-column: auto; grid-row: auto; aspect-ratio: 4/3; }
+    .process-steps { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .booking-guarantee { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSEUR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="follower"></div>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification">
+  <div class="notif-title">✦ Disponibilités cette semaine</div>
+  <div class="notif-text">Créneaux disponibles : Mar, Mer, Ven · Réservez avant qu'ils soient pris.</div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">STUDIO LÉA</a>
+  <ul class="nav-links">
+    <li><a href="#about">L'atelier</a></li>
+    <li><a href="#services">Prestations</a></li>
+    <li><a href="#gallery">Réalisations</a></li>
+    <li><a href="#testimonials">Avis</a></li>
+    <li><a href="#booking" class="nav-cta">Réserver</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="canvas3d"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Paris 8ème · Studio de Coiffure · Sur Rendez-vous</span>
+    </div>
+    <h1 class="hero-title">
+      Votre beauté<br>mérite les<br><em>meilleures mains.</em>
+    </h1>
+    <p class="hero-sub">
+      Colorations, coupes et soins capillaires haut de gamme. 
+      Chaque séance commence par une consultation personnalisée.
+      Parce que vos cheveux sont uniques.
+    </p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Réserver ma séance →</a>
+      <a href="#gallery" class="btn-secondary">Voir les réalisations</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Découvrir</span>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num" data-count="847">0</span>
+      <span class="stat-label">Clientes satisfaites</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="12">0</span>
+      <span class="stat-label">Ans d'expertise</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-text="4.9★">—</span>
+      <span class="stat-label">Note Google</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-image-wrap reveal-left">
+    <div class="about-image-frame">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Studio Léa">
+    </div>
+    <div class="about-image-deco"></div>
+    <div class="about-image-badge">
+      <strong>12</strong>
+      <span>Ans d'expérience</span>
+    </div>
+  </div>
+  <div class="about-text reveal-right">
+    <span class="section-tag">✦ Notre histoire</span>
+    <h2>Un atelier pensé pour sublimer votre beauté naturelle.</h2>
+    <p>
+      Studio Léa est né d'une conviction simple : chaque chevelure raconte une histoire. 
+      Depuis 12 ans, nous créons des expériences capillaires uniques, alliant technique 
+      avancée et approche personnalisée.
+    </p>
+    <p>
+      Notre équipe de stylistes certifiés utilise exclusivement des produits L'Oréal 
+      Professionnel et Kérastase pour des résultats visibles dès la première séance.
+    </p>
+    <div class="about-divider"></div>
+    <div class="about-features">
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <span class="feature-text">Consultation offerte avant chaque prestation</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <span class="feature-text">Produits L'Oréal Professionnel exclusifs</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <span class="feature-text">Garantie résultat ou séance offerte</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <span class="feature-text">Réservation en ligne 24h/24</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-header-left">
+      <span class="section-tag">✦ Nos prestations</span>
+      <h2>Ce que nous<br>faisons pour vous</h2>
+    </div>
+    <p class="section-header-right">
+      Chaque prestation est réalisée avec une précision absolue, 
+      des produits premium et une attention particulière à vos attentes.
+    </p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal delay-1">
+      <div class="service-num">01</div>
+      <span class="service-icon">✦</span>
+      <div class="service-name">Coloration</div>
+      <p class="service-desc">
+        Balayage, ombré, couleur globale ou mèches. 
+        Technique avancée pour une couleur lumineuse 
+        qui dure jusqu'à 3 mois.
+      </p>
+      <div class="service-price">À partir de 85€ <span>· 2h à 3h</span></div>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card reveal delay-2">
+      <div class="service-num">02</div>
+      <span class="service-icon">✦</span>
+      <div class="service-name">Coupe & Coiffage</div>
+      <p class="service-desc">
+        Coupe femme, brushing, mise en forme. 
+        Technique adaptée à la morphologie de 
+        votre visage pour un résultat parfait.
+      </p>
+      <div class="service-price">À partir de 55€ <span>· 1h à 1h30</span></div>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card reveal delay-3">
+      <div class="service-num">03</div>
+      <span class="service-icon">✦</span>
+      <div class="service-name">Soins Capillaires</div>
+      <p class="service-desc">
+        Kératine, soins protéinés, reconstructeurs 
+        pour cheveux abîmés. Résultats visibles 
+        dès la première application.
+      </p>
+      <div class="service-price">À partir de 70€ <span>· 1h à 2h</span></div>
+      <div class="service-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <span class="section-tag">✦ Nos réalisations</span>
+    <h2>Avant. Après.<br>La différence Léa.</h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item g1">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Réalisation 1">
+      <div class="gallery-overlay"><span class="gallery-label">Balayage Or</span></div>
+    </div>
+    <div class="gallery-item g2">
+      <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80" alt="Réalisation 2">
+      <div class="gallery-overlay"><span class="gallery-label">Couleur Naturelle</span></div>
+    </div>
+    <div class="gallery-item g3">
+      <img src="https://images.unsplash.com/photo-1582095133179-bfd08e2fb6b8?w=600&q=80" alt="Réalisation 3">
+      <div class="gallery-overlay"><span class="gallery-label">Coupe Structurée</span></div>
+    </div>
+    <div class="gallery-item g4">
+      <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=600&q=80" alt="Réalisation 4">
+      <div class="gallery-overlay"><span class="gallery-label">Soin Kératine</span></div>
+    </div>
+    <div class="gallery-item g5">
+      <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80" alt="Réalisation 5">
+      <div class="gallery-overlay"><span class="gallery-label">Mise en forme</span></div>
+    </div>
+  </div>
+  <div class="gallery-cta reveal">
+    <a href="#booking" class="btn-outline">Réserver ma transformation →</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <span class="section-tag">✦ Ce qu'elles disent</span>
+    <h2>Elles nous font confiance<br>depuis des années.</h2>
+  </div>
+  <div style="overflow: hidden; margin: 0 -60px;">
+    <div class="testimonials-track">
+      <!-- Témoignages x2 pour loop infini -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Ça fait 4 ans que je viens chez Léa. Ma coloration tient 3 mois impeccable. Je ne vais nulle part ailleurs."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SM</div>
+          <div><span class="testi-name">Sophie M.</span><span class="testi-role">Cliente depuis 2020 · Paris 8ème</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"La consultation avant la coupe a tout changé. Elle a compris exactement ce que je voulais. Résultat bluffant."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">CR</div>
+          <div><span class="testi-name">Camille R.</span><span class="testi-role">Paris 16ème · Avocate</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"J'avais les cheveux très abîmés après une mauvaise coloration ailleurs. En 2 séances, mes cheveux étaient sauvés."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MT</div>
+          <div><span class="testi-name">Marie T.</span><span class="testi-role">Cliente fidèle · Paris 17ème</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Ambiance incroyable, équipe à l'écoute. Mon balayage est exactement ce que je rêvais depuis des années."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">EL</div>
+          <div><span class="testi-name">Emma L.</span><span class="testi-role">Directrice Marketing</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Ponctualité, professionnalisme et résultat au-delà de mes attentes. Le meilleur salon de Paris sans hésitation."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">NA</div>
+          <div><span class="testi-name">Nathalie A.</span><span class="testi-role">Neuilly-sur-Seine</span></div>
+        </div>
+      </div>
+      <!-- Copie pour loop -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Ça fait 4 ans que je viens chez Léa. Ma coloration tient 3 mois impeccable. Je ne vais nulle part ailleurs."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SM</div>
+          <div><span class="testi-name">Sophie M.</span><span class="testi-role">Cliente depuis 2020 · Paris 8ème</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"La consultation avant la coupe a tout changé. Elle a compris exactement ce que je voulais. Résultat bluffant."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">CR</div>
+          <div><span class="testi-name">Camille R.</span><span class="testi-role">Paris 16ème · Avocate</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"J'avais les cheveux très abîmés après une mauvaise coloration ailleurs. En 2 séances, mes cheveux étaient sauvés."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MT</div>
+          <div><span class="testi-name">Marie T.</span><span class="testi-role">Cliente fidèle · Paris 17ème</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Ambiance incroyable, équipe à l'écoute. Mon balayage est exactement ce que je rêvais depuis des années."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">EL</div>
+          <div><span class="testi-name">Emma L.</span><span class="testi-role">Directrice Marketing</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Ponctualité, professionnalisme et résultat au-delà de mes attentes. Le meilleur salon de Paris sans hésitation."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">NA</div>
+          <div><span class="testi-name">Nathalie A.</span><span class="testi-role">Neuilly-sur-Seine</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header reveal">
+    <span class="section-tag">✦ Notre approche</span>
+    <h2>Comment se passe votre séance chez nous ?</h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step reveal delay-1">
+      <div class="step-circle">1</div>
+      <div class="step-title">Réservation</div>
+      <p class="step-desc">Réservez en ligne en 2 minutes. Choisissez votre prestation, votre styliste et votre créneau.</p>
+    </div>
+    <div class="process-step reveal delay-2">
+      <div class="step-circle">2</div>
+      <div class="step-title">Consultation</div>
+      <p class="step-desc">15 minutes offertes pour analyser votre chevelure et définir ensemble la prestation idéale.</p>
+    </div>
+    <div class="process-step reveal delay-3">
+      <div class="step-circle">3</div>
+      <div class="step-title">Votre séance</div>
+      <p class="step-desc">Profitez d'un moment de bien-être complet. Thé, musique, et expertise à votre service.</p>
+    </div>
+    <div class="process-step reveal delay-4">
+      <div class="step-circle">4</div>
+      <div class="step-title">Résultat garanti</div>
+      <p class="step-desc">Si le résultat ne vous convient pas à 100%, on refera votre séance gratuitement. Sans exception.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CTA -->
+<section id="booking">
+  <div class="booking-text reveal-left">
+    <span class="section-tag">✦ Réservation</span>
+    <h2>Vos prochains rendez-vous<br>vous <em>attendent.</em></h2>
+    <p>
+      Agenda disponible cette semaine. Nos créneaux partent vite — 
+      réservez maintenant pour être sûre d'obtenir le vôtre.
+    </p>
+    <a href="#" class="btn-primary" id="book-btn">Réserver ma séance →</a>
+    <div class="booking-guarantee">
+      <div class="guarantee-item">
+        <div class="guarantee-dot"></div>
+        <span>Consultation offerte</span>
+      </div>
+      <div class="guarantee-item">
+        <div class="guarantee-dot"></div>
+        <span>Annulation gratuite 24h avant</span>
+      </div>
+      <div class="guarantee-item">
+        <div class="guarantee-dot"></div>
+        <span>Garantie résultat</span>
+      </div>
+    </div>
+  </div>
+  <div class="booking-form reveal-right">
+    <h3>Demander un rendez-vous</h3>
+    <p>Réponse confirmée sous 2h · Lundi–Samedi</p>
+    <form id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom</label>
+          <input type="text" placeholder="Sophie" required>
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" placeholder="Martin" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="sophie@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="tel" placeholder="+33 6 XX XX XX XX">
+      </div>
+      <div class="form-group">
+        <label>Prestation souhaitée</label>
+        <select>
+          <option>Coloration — À partir de 85€</option>
+          <option>Coupe & Coiffage — À partir de 55€</option>
+          <option>Soin Capillaire — À partir de 70€</option>
+          <option>Balayage / Ombré — À partir de 110€</option>
+          <option>Consultation gratuite</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (optionnel)</label>
+        <textarea placeholder="Précisez vos attentes ou questions..."></textarea>
+      </div>
+      <button type="submit" class="btn-form">Envoyer ma demande →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">STUDIO LÉA</a>
+      <p>Salon de coiffure haut de gamme au cœur du 8ème arrondissement. Depuis 2012, nous sublions la beauté de chaque cliente.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link">IG</a>
+        <a href="#" class="social-link">FB</a>
+        <a href="#" class="social-link">G+</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#about">L'atelier</a></li>
+        <li><a href="#services">Prestations</a></li>
+        <li><a href="#gallery">Réalisations</a></li>
+        <li><a href="#testimonials">Avis</a></li>
+        <li><a href="#booking">Réserver</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Horaires</h4>
+      <ul>
+        <li><span>Mardi – Vendredi</span></li>
+        <li><span>9h00 – 19h00</span></li>
+        <li><span>Samedi</span></li>
+        <li><span>9h00 – 17h00</span></li>
+        <li><span>Dim. & Lun. : Fermé</span></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">12 rue du Faubourg St-Honoré</a></li>
+        <li><a href="#">Paris 8ème, 75008</a></li>
+        <li><a href="#">+33 1 42 XX XX XX</a></li>
+        <li><a href="#">contact@studio-lea.fr</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Studio Léa · Tous droits réservés</p>
+    <p class="footer-credit">Site réalisé par <span>Palmstark</span></p>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+// ===== CURSEUR =====
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('follower');
+let mouseX = 0, mouseY = 0;
+let followerX = 0, followerY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX - 5 + 'px';
+  cursor.style.top = mouseY - 5 + 'px';
+});
+
+function animateFollower() {
+  followerX += (mouseX - followerX - 18) * 0.12;
+  followerY += (mouseY - followerY - 18) * 0.12;
+  follower.style.left = followerX + 'px';
+  follower.style.top = followerY + 'px';
+  requestAnimationFrame(animateFollower);
+}
+animateFollower();
+
+document.querySelectorAll('a, button, .service-card, .gallery-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.classList.add('hover');
+    follower.classList.add('hover');
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.classList.remove('hover');
+    follower.classList.remove('hover');
+  });
+});
+
+// ===== NAV SCROLL =====
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== CANVAS 3D PARTICLES =====
+const canvas = document.getElementById('canvas3d');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particles = [];
+const count = 120;
+
+for (let i = 0; i < count; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.5 + 0.3,
+    dx: (Math.random() - 0.5) * 0.4,
+    dy: (Math.random() - 0.5) * 0.4,
+    opacity: Math.random() * 0.6 + 0.1,
+    pulse: Math.random() * Math.PI * 2
+  });
+}
+
+// Hair strands — curved golden lines
+const strands = [];
+for (let i = 0; i < 18; i++) {
+  strands.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    length: Math.random() * 200 + 100,
+    angle: Math.random() * Math.PI * 2,
+    curve: (Math.random() - 0.5) * 0.8,
+    opacity: Math.random() * 0.12 + 0.03,
+    speed: (Math.random() - 0.5) * 0.3
+  });
+}
+
+let frame = 0;
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  frame++;
+
+  // Draw connections
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 120) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(201, 169, 110, ${0.08 * (1 - dist / 120)})`;
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Draw particles
+  particles.forEach(p => {
+    p.pulse += 0.02;
+    const pulseR = p.r + Math.sin(p.pulse) * 0.5;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, pulseR, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201, 169, 110, ${p.opacity})`;
+    ctx.fill();
+
+    p.x += p.dx;
+    p.y += p.dy;
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+  });
+
+  // Draw hair strands
+  strands.forEach(s => {
+    ctx.beginPath();
+    ctx.strokeStyle = `rgba(201, 169, 110, ${s.opacity})`;
+    ctx.lineWidth = 1;
+    ctx.moveTo(s.x, s.y);
+
+    const cp1x = s.x + Math.cos(s.angle) * s.length * 0.3 + s.curve * 80;
+    const cp1y = s.y + Math.sin(s.angle) * s.length * 0.3;
+    const cp2x = s.x + Math.cos(s.angle) * s.length * 0.7 - s.curve * 60;
+    const cp2y = s.y + Math.sin(s.angle) * s.length * 0.7;
+    const ex = s.x + Math.cos(s.angle) * s.length;
+    const ey = s.y + Math.sin(s.angle) * s.length;
+
+    ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, ex, ey);
+    ctx.stroke();
+
+    s.angle += s.speed * 0.002;
+    s.y += 0.15;
+    if (s.y > canvas.height + 200) s.y = -200;
+  });
+
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+// ===== SCROLL REVEAL =====
+const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+revealElements.forEach(el => observer.observe(el));
+
+// ===== COUNTER ANIMATION =====
+function animateCounter(el) {
+  const target = parseInt(el.dataset.count);
+  const text = el.dataset.text;
+  if (text) { el.textContent = text; return; }
+  const duration = 2000;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) {
+      el.textContent = target + '+';
+      clearInterval(timer);
+    } else {
+      el.textContent = Math.floor(current);
+    }
+  }, 16);
+}
+
+const statsObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.stat-num').forEach(el => animateCounter(el));
+      statsObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+const statsEl = document.querySelector('.hero-stats');
+if (statsEl) statsObserver.observe(statsEl);
+
+// ===== NOTIFICATION =====
+setTimeout(() => {
+  const notif = document.getElementById('notification');
+  notif.classList.add('show');
+  setTimeout(() => notif.classList.remove('show'), 5000);
+}, 3000);
+
+// ===== FORM =====
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('.btn-form');
+  btn.textContent = '✓ Demande envoyée — Confirmation sous 2h';
+  btn.style.background = '#2D4A3E';
+  btn.style.color = '#F7F3EE';
+  setTimeout(() => {
+    btn.textContent = 'Envoyer ma demande →';
+    btn.style.background = '';
+    btn.style.color = '';
+    this.reset();
+  }, 4000);
+});
+
+// ===== PARALLAX HERO =====
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const heroContent = document.querySelector('.hero-content');
+  if (heroContent && scrolled < window.innerHeight) {
+    heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+    heroContent.style.opacity = 1 - scrolled / 600;
+  }
+});
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
